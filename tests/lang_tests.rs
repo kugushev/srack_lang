@@ -36,3 +36,20 @@ call println";
     assert_eq!(actual, "3\n")
 }
 
+#[test]
+fn subtraction() {
+    let source = "\
+seed 42
+push 5
+push blahblahblah
+push 3
+push blahblahblah
+call -
+call println";
+
+    let mut buffer: Vec<u8> = Vec::new();
+    run(source.to_string(), false, &mut buffer);
+    let actual = String::from_utf8(buffer).unwrap();
+    assert_eq!(actual, "2\n")
+}
+
